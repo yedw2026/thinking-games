@@ -49,6 +49,31 @@
 | `THIRD_PARTY_NOTICES.md` | 牌面素材的第三方授权声明 |
 | `README.md` | 本说明 |
 
+## 同类项目对比
+
+GitHub 上存在若干同类 24 点游戏（检索于 2026-12-12，仅统计公开仓库）：
+
+| 仓库 | 相似度 | Star | 最近更新 | 许可 | 特点 |
+|---|---|---|---|---|---|
+| [fangyuchuang/24-points-game](https://github.com/fangyuchuang/24-points-game) | 高 | 1 | 2026-09 | MIT | 单文件 HTML、穷举求解、看全部解法、离线零依赖 |
+| [aiuonly/twenty-four-game](https://github.com/aiuonly/twenty-four-game) | 中 | 0 | 2026-11 | 无 | 面向儿童、难度分级、本地记录、多文件结构 |
+| [lzray-universe/online24point](https://github.com/lzray-universe/online24point) | 中 | 3 | 2025-08 | 无 | 单文件离线 + 多人对战、参考时长算法 |
+| [Cottaging/24-point](https://github.com/Cottaging/24-point) | 低 | 0 | 2020-02 | 无 | 早期项目、多文件、图片牌面、鼠标点选 |
+
+与最相似的 `fangyuchuang/24-points-game` 逐项对比：
+
+| 特性 | 该项目 | 本项目 |
+|---|---|---|
+| 单文件 HTML、离线运行 | 有 | 有 |
+| 穷举求解、看全部解法 | 有 | 有 |
+| 数值计算 | 浮点（误差 1e-6） | **精确分数运算**（无浮点误差） |
+| 难度分级 | 无 | **按解法数量分四档** |
+| 历史战绩本地存储 | 无 | **2000 题上限 + 自动淘汰** |
+| 牌面 | 纯数字牌 | **52 张四花色 SVG 牌面** |
+| 第三方素材授权声明 | 无 | **有，单独成文** |
+
+本项目为独立实现：求解器采用分数精确运算而非浮点判定，并在难度分级、历史战绩、牌面素材与授权合规上做了不同的设计。该品类整体关注度不高（上述仓库 star 数均在 0–3），本项目主要用于儿童离线练习，不以热度为目标。
+
 ## 开源与授权（发布前请读）
 
 - **代码**：MIT 许可，见 `LICENSE`。
