@@ -732,7 +732,7 @@ function startTimer(){
   S.timerId=setInterval(()=>{ if(!S.paused&&!S.solved) renderTime(); },100);
 }
 function stopTimer(){ clearInterval(S.timerId); S.timerId=null; }
-function elapsed(){ return S.accum + (S.paused||S.solved?0:(Date.now()-S.startAt)/1000); }
+function elapsed(){ if(!S.startAt) return S.accum; return S.accum + (S.paused||S.solved?0:(Date.now()-S.startAt)/1000); }
 function renderTime(){
   const e=document.getElementById('vTime');
   e.textContent=fmtTime(elapsed());
