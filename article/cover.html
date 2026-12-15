@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面图 800x240</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:800px;height:240px;overflow:hidden;}
+.cover{width:800px;height:240px;position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#0b3c7d 0%,#1559b4 46%,#1e86c8 100%);
+  font-family:"Microsoft YaHei","PingFang SC","Heiti SC",sans-serif;color:#fff;}
+.cover::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  right:-90px;top:-160px;background:rgba(255,255,255,.06);}
+.cover::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  left:-100px;bottom:-170px;background:rgba(255,255,255,.05);}
+.left{position:absolute;left:42px;top:0;height:100%;display:flex;flex-direction:column;
+  justify-content:center;z-index:2;}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:2px;
+  color:#c6e8ff;border:1px solid rgba(198,232,255,.48);border-radius:20px;
+  padding:4px 15px;width:fit-content;margin-bottom:13px;}
+.tag i{width:6px;height:6px;border-radius:50%;background:#63e6c4;display:block;}
+h1{font-size:45px;line-height:1.18;font-weight:800;letter-spacing:2px;
+  text-shadow:0 2px 12px rgba(0,0,0,.15);}
+h1 span{color:#7cf0d2;}
+.sub{margin-top:11px;font-size:16px;color:#d9ecff;letter-spacing:1px;}
+.sub b{color:#fff;font-weight:700;}
+.right{position:absolute;right:44px;top:0;height:100%;display:flex;align-items:center;z-index:2;}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="left">
+    <div class="tag"><i></i>离线 · 单机 · 无广告</div>
+    <h1>没网也能玩<br><span>两款智力游戏</span></h1>
+    <div class="sub">24 点 × 数独闯关　<b>一个文件，双击就玩</b></div>
+  </div>
+  <div class="right">
+    <svg width="268" height="196" viewBox="0 0 268 196" xmlns="http://www.w3.org/2000/svg">
+      <!-- 后牌：红桃 K -->
+      <g transform="translate(52,12) rotate(10 46 65)">
+        <rect x="0" y="0" width="92" height="130" rx="9" fill="#ffffff" stroke="#cbdcf0" stroke-width="1"/>
+        <text x="10" y="25" font-size="19" font-weight="bold" fill="#dc4a52" font-family="Arial">K</text>
+        <text x="10" y="43" font-size="16" fill="#dc4a52">♥</text>
+        <text x="70" y="119" font-size="40" fill="#dc4a52" text-anchor="middle">♥</text>
+      </g>
+      <!-- 前牌：黑桃 A -->
+      <g transform="translate(8,34) rotate(-9 46 65)">
+        <rect x="0" y="0" width="92" height="130" rx="9" fill="#ffffff" stroke="#bccfe6" stroke-width="1"/>
+        <text x="10" y="25" font-size="19" font-weight="bold" fill="#17375e" font-family="Arial">A</text>
+        <text x="10" y="43" font-size="16" fill="#17375e">♠</text>
+        <text x="70" y="121" font-size="48" fill="#17375e" text-anchor="middle">♠</text>
+      </g>
+      <!-- 数独九宫格 -->
+      <g transform="translate(168,98)">
+        <rect x="0" y="0" width="90" height="90" rx="8" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+        <g stroke="rgba(255,255,255,.55)" stroke-width="1">
+          <line x1="30" y1="5" x2="30" y2="85"/>
+          <line x1="60" y1="5" x2="60" y2="85"/>
+          <line x1="5" y1="30" x2="85" y2="30"/>
+          <line x1="5" y1="60" x2="85" y2="60"/>
+        </g>
+        <g fill="#ffffff" font-size="16" font-family="Arial" font-weight="bold" text-anchor="middle">
+          <text x="15" y="23">5</text>
+          <text x="45" y="23">3</text>
+          <text x="75" y="23">8</text>
+          <text x="15" y="53">9</text>
+          <text x="75" y="53">2</text>
+          <text x="45" y="83">6</text>
+          <text x="75" y="83">4</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+</body>
+</html>
