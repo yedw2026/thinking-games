@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>视频帧 1280x720</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0b3c7d;}
+.frame{position:absolute;top:0;left:0;width:1280px;height:720px;overflow:hidden;
+  background:linear-gradient(120deg,#0b3c7d 0%,#1559b4 48%,#1e86c8 100%);
+  color:#fff;font-family:"Microsoft YaHei","PingFang SC","Heiti SC",sans-serif;
+  display:none;align-items:center;}
+.frame.on{display:flex;}
+.frame::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  right:-150px;top:-250px;background:rgba(255,255,255,.05);}
+.frame::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  left:-150px;bottom:-260px;background:rgba(255,255,255,.04);}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:20px;letter-spacing:3px;
+  color:#c6e8ff;border:1px solid rgba(198,232,255,.5);border-radius:24px;
+  padding:7px 20px;width:fit-content;margin-bottom:22px;}
+.tag i{width:8px;height:8px;border-radius:50%;background:#63e6c4;display:block;}
+
+/* 片头 */
+.f1 .l{position:relative;z-index:2;margin-left:78px;}
+.f1 h1{font-size:82px;line-height:1.16;font-weight:800;letter-spacing:3px;
+  text-shadow:0 3px 16px rgba(0,0,0,.16);}
+.f1 h1 span{color:#7cf0d2;}
+.f1 .sub{margin-top:22px;font-size:30px;color:#dcefff;letter-spacing:2px;}
+.f1 .sub b{color:#fff;}
+.f1 .r{position:absolute;right:70px;top:120px;z-index:2;transform:scale(1.5);transform-origin:center;}
+
+/* 内容帧通用 */
+.col{position:relative;z-index:2;}
+.text{flex:1;padding:0 20px 0 78px;}
+.text h2{font-size:52px;line-height:1.2;font-weight:800;margin-bottom:26px;}
+.text h2 em{font-style:normal;color:#7cf0d2;}
+.text ul{list-style:none;}
+.text li{font-size:25px;line-height:1.5;margin:15px 0;padding-left:38px;position:relative;color:#e8f4ff;}
+.text li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;
+  border-radius:4px;background:#7cf0d2;transform:rotate(45deg);}
+.text .note{margin-top:26px;font-size:21px;color:#bcd9f5;}
+.shot{width:400px;margin-right:78px;background:#fff;border-radius:18px;padding:14px;
+  box-shadow:0 18px 46px rgba(0,0,0,.24);}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;}
+.shot .cap{text-align:center;font-size:17px;color:#5a7a9a;padding-top:9px;}
+.shot.wide{width:560px;}
+
+/* 片尾 */
+.f4{flex-direction:column;justify-content:center;text-align:center;}
+.f4 .inner{position:relative;z-index:2;}
+.f4 h2{font-size:62px;font-weight:800;letter-spacing:2px;}
+.f4 h2 span{color:#7cf0d2;}
+.f4 .url{display:inline-block;margin:26px 0 12px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:14px 28px;
+  font-size:27px;color:#fff;letter-spacing:1px;}
+.f4 .how{font-size:24px;color:#dcefff;line-height:1.7;}
+.f4 .mail{margin-top:24px;font-size:20px;color:#cfe6ff;background:rgba(0,0,0,.14);
+  border-radius:10px;padding:12px 24px;display:inline-block;}
+</style>
+</head>
+<body>
+<script>
+// 依据 URL hash 显示对应帧，便于 Edge 无头截图逐帧输出
+document.write('');
+</script>
+
+<!-- 片头 -->
+<div class="frame f1 on" id="f1">
+  <div class="l">
+    <div class="tag"><i></i>离线 · 单机 · 无广告</div>
+    <h1>没网也能玩<br><span>两款智力游戏</span></h1>
+    <div class="sub">24 点 × 数独闯关　<b>一个文件，双击就玩</b></div>
+  </div>
+  <div class="r">
+    <svg width="268" height="196" viewBox="0 0 268 196" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(52,12) rotate(10 46 65)">
+        <rect x="0" y="0" width="92" height="130" rx="9" fill="#fff" stroke="#cbdcf0"/>
+        <text x="10" y="25" font-size="19" font-weight="bold" fill="#dc4a52" font-family="Arial">K</text>
+        <text x="10" y="43" font-size="16" fill="#dc4a52">♥</text>
+        <text x="70" y="119" font-size="40" fill="#dc4a52" text-anchor="middle">♥</text>
+      </g>
+      <g transform="translate(8,34) rotate(-9 46 65)">
+        <rect x="0" y="0" width="92" height="130" rx="9" fill="#fff" stroke="#bccfe6"/>
+        <text x="10" y="25" font-size="19" font-weight="bold" fill="#17375e" font-family="Arial">A</text>
+        <text x="10" y="43" font-size="16" fill="#17375e">♠</text>
+        <text x="70" y="121" font-size="48" fill="#17375e" text-anchor="middle">♠</text>
+      </g>
+      <g transform="translate(168,98)">
+        <rect x="0" y="0" width="90" height="90" rx="8" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)"/>
+        <g stroke="rgba(255,255,255,.55)">
+          <line x1="30" y1="5" x2="30" y2="85"/><line x1="60" y1="5" x2="60" y2="85"/>
+          <line x1="5" y1="30" x2="85" y2="30"/><line x1="5" y1="60" x2="85" y2="60"/>
+        </g>
+        <g fill="#fff" font-size="16" font-family="Arial" font-weight="bold" text-anchor="middle">
+          <text x="15" y="23">5</text><text x="45" y="23">3</text><text x="75" y="23">8</text>
+          <text x="15" y="53">9</text><text x="75" y="53">2</text>
+          <text x="45" y="83">6</text><text x="75" y="83">4</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 24点 -->
+<div class="frame f2" id="f2">
+  <div class="text col">
+    <h2>24 点：<em>四张牌凑出 24</em></h2>
+    <ul>
+      <li>练四则运算、先后顺序、括号</li>
+      <li>每题保证有解，不浪费时间</li>
+      <li>看答案：列出全部不同解法</li>
+      <li>四档难度，循序渐进</li>
+      <li>历史战绩只存本机</li>
+    </ul>
+    <div class="note">52 张矢量牌面 · 精确分数运算</div>
+  </div>
+  <div class="shot col"><img src="images/p24_main.png" alt="24点"><div class="cap">A=1　J=11　Q=12　K=13</div></div>
+</div>
+
+<!-- 数独 -->
+<div class="frame f3" id="f3">
+  <div class="shot wide col"><img src="images/sudoku_main.png" alt="数独"><div class="cap">十级难度 · 标准 / 极限双档</div></div>
+  <div class="text col" style="padding-left:46px;">
+    <h2>数独闯关：<em>十级逐级解锁</em></h2>
+    <ul>
+      <li>练逻辑推理与专注力</li>
+      <li>题目随机生成，唯一解校验</li>
+      <li>撤销、笔记、提示、检查</li>
+      <li>自动存盘，随时接着玩</li>
+      <li>极限档最高仅 17 个已知数</li>
+    </ul>
+    <div class="note">一题一题闯，通关才升级</div>
+  </div>
+</div>
+
+<!-- 片尾 -->
+<div class="frame f4" id="f4">
+  <div class="inner">
+    <div class="tag" style="margin:0 auto 24px;"><i></i>下载之后，永远不需要网络</div>
+    <h2>两条路，<span>拿到本地</span></h2>
+    <div class="url">github.com/yedw2026/thinking-games</div>
+    <div class="how">① 单文件：点进游戏 → Raw → Ctrl+S 另存<br>② 整包：Code → Download ZIP → 解压双击</div>
+    <div class="mail">网址打不开？留言区留言并私信留邮箱，我统一发送</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var hash = location.hash.replace('#','') || 'f1';
+  var ids = ['f1','f2','f3','f4'];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.className = 'frame ' + id + (id === hash ? ' on' : '');
+  });
+})();
+</script>
+</body>
+</html>
