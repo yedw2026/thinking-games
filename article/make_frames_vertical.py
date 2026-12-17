@@ -56,6 +56,13 @@ def bullets(d, items, x, y, gap=104, size=44):
 
 def paste_shot(canvas, path, target_w, cx, cy, cap=None, cap_size=28):
     im = Image.open(path).convert("RGB")
+    # 自动裁掉截图底部大片纯色空白（游戏页内容不到整屏高）
+    arr = np.array(im)
+    bg = np.median(arr[-10:].reshape(-1, 3), axis=0)
+    diff = np.abs(arr.astype(int) - bg).mean(axis=(1, 2))
+    rows = np.where(diff > 8)[0]
+    if len(rows):
+        im = im.crop((0, 0, im.width, min(int(rows.max()) + 8, im.height)))
     ratio = target_w / im.width
     im = im.resize((target_w, int(im.height * ratio)), Image.LANCZOS)
     pad = 18
